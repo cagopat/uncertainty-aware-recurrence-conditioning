@@ -1,4 +1,4 @@
-# Uncertainty-Aware Recurrence Conditioning for TGN
+# Uncertainty-Aware Recurrence Conditioning
 
 When an edge's history fits more than one cycle, choosing a single period can discard useful information. This project tests a simple alternative: keep several phase channels and weight them using a fitted clock model.
 
