@@ -1,0 +1,26 @@
+{
+  "repository": "https://github.com/tgm-team/tgm",
+  "commit": "0678c1310e6e2b14f147b366b76ff605a0626aa4",
+  "commit_author_date": "2026-11-09T13:26:07Z",
+  "inspection_date": "2026-11-19",
+  "source_resolution": "Read-only GitHub commits API followed by raw files at the exact commit",
+  "execution": "No upstream code imported, installed or executed; snapshots are reference text",
+  "files": {
+    "graphmixer.py.txt": {
+      "repository_path": "examples/linkproppred/graphmixer.py",
+      "sha256": "bbef5fcecd2d61b322af7b055dcdf06cccec1897dcc3fd326e8f22ce0f6b2328"
+    },
+    "mlp_mixer.py.txt": {
+      "repository_path": "tgm/nn/modules/mlp_mixer.py",
+      "sha256": "86fb1d3cab9d096099d36ed617d383693c5b8b765bd451bc5c4e85f01a93ad07"
+    },
+    "time_encoding.py.txt": {
+      "repository_path": "tgm/nn/modules/time_encoding.py",
+      "sha256": "cc1982b279e18fcb9597010d909b9373f2f5befb40119d1877c01b965bb4f2d4"
+    },
+    "TGM_LICENSE.txt": {
+      "repository_path": "LICENSE",
+      "sha256": "fb6fc37ad2427975231b9e082aafe2ba159808665007d5ca58c61956f0e3c49c"
+    }
+  }
+}

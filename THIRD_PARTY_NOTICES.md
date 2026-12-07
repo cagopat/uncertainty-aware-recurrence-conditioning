@@ -14,6 +14,8 @@ The inherited runtimes under [the clock-weight comparison](experiments/clock_wei
 
 The retained ancestor identifies the historical TGL source, not an assertion that every inherited file is unchanged upstream code. The project subsequently added query-feature interventions, evaluation controls and functional state handling. In particular, `inherited/tgn_host.py` implements the project's functional atomic-snapshot adapter; it is not an unmodified released TGN implementation. Files under `inherited/runtime/` include both adapted upstream components and project additions. Source headers and provenance distinguish their roles.
 
+The same ancestry and notices apply to the copied functional hosts under `experiments/architecture_comparison/reference/inherited/` and `experiments/dynamic_context/inherited/`.
+
 ## DyGLib ancestry
 
 TGL attributes parts of its model and training implementation to [DyGLib](https://github.com/yule-BUAA/DyGLib). The inherited `runtime/train/models/MemoryModel.py` and `runtime/train/models/modules.py` retain that attribution.
@@ -23,6 +25,12 @@ TGL attributes parts of its model and training implementation to [DyGLib](https:
 - Official license reference: [DyGLib LICENSE](https://github.com/yule-BUAA/DyGLib/blob/master/LICENSE), inspected on 2026-11-14.
 
 An exact separate DyGLib ancestor commit is not established by the retained TGL provenance. The current official license inspection confirms the MIT notice; it does not supply that missing historical version pin. Accordingly, this repository describes its host as modified TGL/DyGLib-derived components, not an exact reproduction of a separately pinned DyGLib release.
+
+## TGM and TGB components
+
+The synthetic architecture comparison and Wikipedia adapter include source-informed GraphMixer components from [TGM](https://github.com/tgm-team/tgm), pinned at `0678c1310e6e2b14f147b366b76ff605a0626aa4`. The retained MIT notice is [licenses/TGM-MIT.txt](licenses/TGM-MIT.txt), copyright (c) 2025 Shenyang Huang and Jacob Chmura. These are research adapters, not claims to reproduce the upstream authors' tuned results.
+
+The Wikipedia workflow includes [Temporal Graph Benchmark](https://github.com/shenyangHuang/TGB) source pinned at `3b83e5cfb2010743fd4f7a80a01b0e19dfcf78cb`. Its retained MIT notice is [licenses/TGB-MIT.txt](licenses/TGB-MIT.txt), copyright (c) 2023 TGB Team. The inherited snapshot includes compatibility adaptations documented in the study's source provenance. Dataset files are not redistributed.
 
 ## Method attribution and external dependencies
 

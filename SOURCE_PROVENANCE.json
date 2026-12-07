@@ -1,12 +1,334 @@
 {
+  "configuration_adaptations": {
+    "architecture_comparison": {
+      "changes": {
+        "SPEC.json": "Only unused workflow object removed; configs/architecture_comparison.json equals public SPEC.",
+        "inputs/clock_fitting_spec.json": "Only unused workflow.root deleted; worker reads unchanged optimizer object."
+      },
+      "files": [
+        {
+          "byte_identical": false,
+          "name_replacements": [],
+          "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+          "original_relative_path": "inputs/clock_fitting_spec.json",
+          "original_sha256": "b8fd90c08e9fe9e74a4e84f5a917382f9773ac88b950e63ac254ed886d804851",
+          "sha256": "23ede82ad2de9e984291cba53b5cd78a394d5e533215a0a8f0346934a4af8059",
+          "target": "experiments/architecture_comparison/inputs/clock_fitting_spec.json"
+        },
+        {
+          "byte_identical": false,
+          "name_replacements": [],
+          "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+          "original_relative_path": "SPEC.json",
+          "original_sha256": "e6ddcc6b86f89224d8da97df98afa1da262967fd61a7e8bd2a36b034cb3f9c41",
+          "sha256": "82607da0fd9c08b13f16de94fb5e55abfd59d6a54556d7d6e82b99d9f1965d1f",
+          "target": "experiments/architecture_comparison/SPEC.json"
+        }
+      ]
+    },
+    "dynamic_context": {
+      "changes": {
+        "audit": {
+          "original": {
+            "fitting": false,
+            "headroom": "E[(q_known_context-q_known_own)^2] on separate preview histories",
+            "no_test_or_training_cohort_reuse": true,
+            "review": "manual prerequisite, no effect threshold or tuning; amendment newversion if design changes",
+            "separate_seed": true,
+            "training": false
+          },
+          "public": {
+            "fitting": false,
+            "headroom": "E[(q_known_context-q_known_own)^2] on separate preview histories",
+            "no_test_or_training_cohort_reuse": true,
+            "review": "original study used a pre-execution design preview; public fresh rerun keeps the fixed design and does not repeat that exploratory preview",
+            "separate_seed": true,
+            "training": false
+          }
+        },
+        "execution": {
+          "original": {
+            "all_fits_complete_before_test_generation": true,
+            "no_automatic_downloads_or_installs": true,
+            "parent_recovery_required": true,
+            "partial_epoch_resume": false,
+            "retain_all_epoch_checkpoints": true,
+            "retry_requires_old_runtime_stopped": true,
+            "source_input_required": true,
+            "whole_unit_retry": true
+          },
+          "public": {
+            "all_fits_complete_before_test_generation": true,
+            "explicit_execution_flag_required": true,
+            "no_automatic_downloads_or_installs": true,
+            "parent_recovery_required": false,
+            "partial_epoch_resume": false,
+            "retain_all_epoch_checkpoints": true,
+            "retry_requires_old_runtime_stopped": true,
+            "source_input_required": false,
+            "whole_unit_retry": true,
+            "workflow": "public fresh rerun; no original Drive folders or failed-attempt archives needed"
+          }
+        },
+        "numerical_amendment": {
+          "original": {
+            "canonicalization": "divide by row sum; preserve smaller coordinate; larger equals one minus smaller",
+            "id": "DC1_PERIOD_POSTERIOR_ROUNDOFF_V1_0_1",
+            "maximum_repair_change_float64_eps": 16,
+            "negative_values_allowed": false,
+            "new_GPU_preflight_required": true,
+            "new_output_namespace": true,
+            "parent_manifest_sha256": "7a1b6345e3580f3c6c3395c8a947edd8850a178e0870bf5240c9e5775a576f2c",
+            "period_inputs_sha256": "7282dccc41dd74cada25e3c42130778b5af8293cca13472ac4b5d079808ebed8",
+            "preserve_zero_and_positive_support": true,
+            "reuse_B00_HMM_and_clock_fits": true,
+            "reuse_completed_assets": true,
+            "scientific_design_unchanged": true,
+            "tolerance_float64_eps": 8
+          },
+          "public": {
+            "canonicalization": "divide by row sum; preserve smaller coordinate; larger equals one minus smaller",
+            "id": "DC1_PERIOD_POSTERIOR_ROUNDOFF_V1_0_1",
+            "maximum_repair_change_float64_eps": 16,
+            "negative_values_allowed": false,
+            "new_GPU_preflight_required": true,
+            "new_output_namespace": true,
+            "parent_manifest_sha256": "7a1b6345e3580f3c6c3395c8a947edd8850a178e0870bf5240c9e5775a576f2c",
+            "period_inputs_sha256": "7282dccc41dd74cada25e3c42130778b5af8293cca13472ac4b5d079808ebed8",
+            "preserve_zero_and_positive_support": true,
+            "reuse_B00_HMM_and_clock_fits": false,
+            "reuse_completed_assets": false,
+            "scientific_design_unchanged": true,
+            "tolerance_float64_eps": 8
+          }
+        },
+        "package_default": {
+          "original": "/content/drive/MyDrive/comp 400/DYNAMIC_CONTEXT_VALUE_NOTEBOOKS_V1_0_1",
+          "public": null
+        },
+        "remote_default": {
+          "original": "/content/drive/MyDrive/comp 400/DYNAMIC_CONTEXT_VALUE_DEV_V1_0_1",
+          "public": null
+        },
+        "run_default": {
+          "original": null,
+          "public": "runs/dynamic-context"
+        }
+      },
+      "original_package": "DYNAMIC_CONTEXT_VALUE_NOTEBOOKS_V1_0_1",
+      "original_relative_path": "SPEC.json",
+      "original_sha256": "bf67d4f46d3b49e7221e301004ff45c13254c5021569590e5bf8ac4e01f88911",
+      "sha256": "da2a0bae17b5e2f6312d5a9707e5fcac6911bf3859a359ba005a6c2e6b7af640"
+    }
+  },
   "excluded": [
-    "historical session/import orchestration",
+    "Unneeded historical import/recovery orchestration (Wikipedia lifecycle retained)",
     "old predictions and neural checkpoints",
     "executed notebooks",
     "personal absolute source paths",
     "bytecode caches"
   ],
   "files": {
+    "experiments/architecture_comparison/matched_analysis.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+      "original_relative_path": "matched_analysis.py",
+      "original_sha256": "f2d4041865be34445a78273922a3baf9d9470920ec3e5843f8e5caf98aa4fd14",
+      "sha256": "f2d4041865be34445a78273922a3baf9d9470920ec3e5843f8e5caf98aa4fd14"
+    },
+    "experiments/architecture_comparison/matched_data.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+      "original_relative_path": "matched_data.py",
+      "original_sha256": "4dc75fa80b1445e5d59c2204b81fd22359f5fc1475980e5e9392558a138412cc",
+      "sha256": "4dc75fa80b1445e5d59c2204b81fd22359f5fc1475980e5e9392558a138412cc"
+    },
+    "experiments/architecture_comparison/matched_encoding.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+      "original_relative_path": "matched_encoding.py",
+      "original_sha256": "1bbc9b184a6e7cd0696621a0f5268a93d85b15d5399f77f0eb3e55bf26dee608",
+      "sha256": "1bbc9b184a6e7cd0696621a0f5268a93d85b15d5399f77f0eb3e55bf26dee608"
+    },
+    "experiments/architecture_comparison/matched_models.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+      "original_relative_path": "matched_models.py",
+      "original_sha256": "85f3dfd4e9f2ff190d4d28f9cd825fed83f3c8d46f7f1d0e82a39fdc66422cec",
+      "sha256": "85f3dfd4e9f2ff190d4d28f9cd825fed83f3c8d46f7f1d0e82a39fdc66422cec"
+    },
+    "experiments/architecture_comparison/matched_worker.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+      "original_relative_path": "matched_worker.py",
+      "original_sha256": "a6a90876b942f902843832a26d015d32635a6e5481cbca4c5b5ca790771d9c64",
+      "sha256": "a6a90876b942f902843832a26d015d32635a6e5481cbca4c5b5ca790771d9c64"
+    },
+    "experiments/architecture_comparison/reference/clock_inference.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+      "original_relative_path": "reference/clock_inference.py",
+      "original_sha256": "2b21aa0551a2ce049eb5465c19178e89919da20ff60d3b5a3fd269be12d96c26",
+      "sha256": "2b21aa0551a2ce049eb5465c19178e89919da20ff60d3b5a3fd269be12d96c26"
+    },
+    "experiments/architecture_comparison/reference/clock_weights_encoding.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+      "original_relative_path": "reference/clock_weights_encoding.py",
+      "original_sha256": "0484b746c91f3a9fa5fb64b2b9e7c7c6504e86763cfc8719bba4b3b60293e55d",
+      "sha256": "0484b746c91f3a9fa5fb64b2b9e7c7c6504e86763cfc8719bba4b3b60293e55d"
+    },
+    "experiments/architecture_comparison/reference/inherited/runtime/data/__init__.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+      "original_relative_path": "reference/inherited/runtime/data/__init__.py",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "experiments/architecture_comparison/reference/inherited/runtime/data/utils.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+      "original_relative_path": "reference/inherited/runtime/data/utils.py",
+      "original_sha256": "4e26ffd5e3b6024e9380479980b95280d3ede8086b8770556065786b7da14c62",
+      "sha256": "4e26ffd5e3b6024e9380479980b95280d3ede8086b8770556065786b7da14c62"
+    },
+    "experiments/architecture_comparison/reference/inherited/runtime/train/__init__.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+      "original_relative_path": "reference/inherited/runtime/train/__init__.py",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "experiments/architecture_comparison/reference/inherited/runtime/train/audit_evaluation.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+      "original_relative_path": "reference/inherited/runtime/train/audit_evaluation.py",
+      "original_sha256": "6b7eef34823c8fb1be0b14fd94b6832dd74ff9d5c76d1ddb92702ba957e0d2be",
+      "sha256": "6b7eef34823c8fb1be0b14fd94b6832dd74ff9d5c76d1ddb92702ba957e0d2be"
+    },
+    "experiments/architecture_comparison/reference/inherited/runtime/train/models/MemoryModel.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+      "original_relative_path": "reference/inherited/runtime/train/models/MemoryModel.py",
+      "original_sha256": "9527b4c0b0b70fe9cc485f564b3ff265eccbb0152e19d544ed3ce9dcde9df18a",
+      "sha256": "9527b4c0b0b70fe9cc485f564b3ff265eccbb0152e19d544ed3ce9dcde9df18a"
+    },
+    "experiments/architecture_comparison/reference/inherited/runtime/train/models/__init__.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+      "original_relative_path": "reference/inherited/runtime/train/models/__init__.py",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "experiments/architecture_comparison/reference/inherited/runtime/train/models/modules.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+      "original_relative_path": "reference/inherited/runtime/train/models/modules.py",
+      "original_sha256": "b2b2dafb55c004b544ab7dcde61c400fc5bea6531dd8ee3ae88ace10e6536855",
+      "sha256": "b2b2dafb55c004b544ab7dcde61c400fc5bea6531dd8ee3ae88ace10e6536855"
+    },
+    "experiments/architecture_comparison/reference/inherited/runtime/train/prospective_controls.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+      "original_relative_path": "reference/inherited/runtime/train/prospective_controls.py",
+      "original_sha256": "74a304682d0746c8968374cb71ce2452488506140761a8e3cf908c906c42025d",
+      "sha256": "74a304682d0746c8968374cb71ce2452488506140761a8e3cf908c906c42025d"
+    },
+    "experiments/architecture_comparison/reference/inherited/runtime/train/prospective_sampler.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+      "original_relative_path": "reference/inherited/runtime/train/prospective_sampler.py",
+      "original_sha256": "5262f6eeade28f3987bdd5573498b6be10d5fb97b518b9a1dc5e6023cc0a6612",
+      "sha256": "5262f6eeade28f3987bdd5573498b6be10d5fb97b518b9a1dc5e6023cc0a6612"
+    },
+    "experiments/architecture_comparison/reference/inherited/runtime/train/prospective_snapshot.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+      "original_relative_path": "reference/inherited/runtime/train/prospective_snapshot.py",
+      "original_sha256": "2c574bae8d949402437e551d8d7c735b659b203d21f8e9b9f4ac13d31d33cf32",
+      "sha256": "2c574bae8d949402437e551d8d7c735b659b203d21f8e9b9f4ac13d31d33cf32"
+    },
+    "experiments/architecture_comparison/reference/inherited/runtime/train/samplers.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+      "original_relative_path": "reference/inherited/runtime/train/samplers.py",
+      "original_sha256": "39183baa9e72e889b45fb2c5a3d296f53a257e039b55eaa1f05a3f04ef7cbd78",
+      "sha256": "39183baa9e72e889b45fb2c5a3d296f53a257e039b55eaa1f05a3f04ef7cbd78"
+    },
+    "experiments/architecture_comparison/reference/inherited/runtime/train/temporal_controls.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+      "original_relative_path": "reference/inherited/runtime/train/temporal_controls.py",
+      "original_sha256": "b0f5dc8e549a0a8d3a649060202aceb56613d849696afb0d9113e7d4668aa7c9",
+      "sha256": "b0f5dc8e549a0a8d3a649060202aceb56613d849696afb0d9113e7d4668aa7c9"
+    },
+    "experiments/architecture_comparison/reference/inherited/tgn_host.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+      "original_relative_path": "reference/inherited/tgn_host.py",
+      "original_sha256": "842bd08f3bc8b60ab735eb7999673e6bf4afd76278765826c5d93f43637cf820",
+      "sha256": "842bd08f3bc8b60ab735eb7999673e6bf4afd76278765826c5d93f43637cf820"
+    },
+    "experiments/architecture_comparison/upstream/SOURCE_PINS.json": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+      "original_relative_path": "upstream/SOURCE_PINS.json",
+      "original_sha256": "1a5bd3cc5ca48dd20896a7398ee9987bea9da3a23a60a9728182716b1f377084",
+      "sha256": "1a5bd3cc5ca48dd20896a7398ee9987bea9da3a23a60a9728182716b1f377084"
+    },
+    "experiments/architecture_comparison/upstream/TGM_LICENSE.txt": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+      "original_relative_path": "upstream/TGM_LICENSE.txt",
+      "original_sha256": "fb6fc37ad2427975231b9e082aafe2ba159808665007d5ca58c61956f0e3c49c",
+      "sha256": "fb6fc37ad2427975231b9e082aafe2ba159808665007d5ca58c61956f0e3c49c"
+    },
+    "experiments/architecture_comparison/upstream/graphmixer.py.txt": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+      "original_relative_path": "upstream/graphmixer.py.txt",
+      "original_sha256": "bbef5fcecd2d61b322af7b055dcdf06cccec1897dcc3fd326e8f22ce0f6b2328",
+      "sha256": "bbef5fcecd2d61b322af7b055dcdf06cccec1897dcc3fd326e8f22ce0f6b2328"
+    },
+    "experiments/architecture_comparison/upstream/mlp_mixer.py.txt": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+      "original_relative_path": "upstream/mlp_mixer.py.txt",
+      "original_sha256": "86fb1d3cab9d096099d36ed617d383693c5b8b765bd451bc5c4e85f01a93ad07",
+      "sha256": "86fb1d3cab9d096099d36ed617d383693c5b8b765bd451bc5c4e85f01a93ad07"
+    },
+    "experiments/architecture_comparison/upstream/time_encoding.py.txt": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "MATCHED_TGN_GRAPHMIXER_NOTEBOOKS",
+      "original_relative_path": "upstream/time_encoding.py.txt",
+      "original_sha256": "cc1982b279e18fcb9597010d909b9373f2f5befb40119d1877c01b965bb4f2d4",
+      "sha256": "cc1982b279e18fcb9597010d909b9373f2f5befb40119d1877c01b965bb4f2d4"
+    },
     "experiments/clock_weights/CLOCK_FITTING_SOURCE_PINS.json": {
       "byte_identical": true,
       "name_replacements": [],
@@ -251,6 +573,186 @@
       "original_sha256": "842bd08f3bc8b60ab735eb7999673e6bf4afd76278765826c5d93f43637cf820",
       "sha256": "842bd08f3bc8b60ab735eb7999673e6bf4afd76278765826c5d93f43637cf820"
     },
+    "experiments/dynamic_context/dynamic_analysis.py": {
+      "byte_identical": false,
+      "name_replacements": [
+        {
+          "new": "dynamic_io",
+          "old": "dc1_io"
+        }
+      ],
+      "original_package": "DYNAMIC_CONTEXT_VALUE_NOTEBOOKS_V1_0_1",
+      "original_relative_path": "dc1_analysis.py",
+      "original_sha256": "88122271850f7fb0880c9962609c5c703fc12355e06e12baeac609157170d762",
+      "sha256": "f6bf63ac175de460a113d993036caa5eb93137ec6483e4ccc55e22d3d46e6aa8"
+    },
+    "experiments/dynamic_context/dynamic_io.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "DYNAMIC_CONTEXT_VALUE_NOTEBOOKS_V1_0_1",
+      "original_relative_path": "dc1_io.py",
+      "original_sha256": "33aced23401a48da33a570f1a09fb269bf4e5f16afc944490bc2281d494a2ce2",
+      "sha256": "33aced23401a48da33a570f1a09fb269bf4e5f16afc944490bc2281d494a2ce2"
+    },
+    "experiments/dynamic_context/dynamic_models.py": {
+      "byte_identical": false,
+      "name_replacements": [
+        {
+          "new": "dynamic_numeric",
+          "old": "dc1_numeric"
+        },
+        {
+          "new": "tgn_host",
+          "old": "gj1_model"
+        }
+      ],
+      "original_package": "DYNAMIC_CONTEXT_VALUE_NOTEBOOKS_V1_0_1",
+      "original_relative_path": "dc1_models.py",
+      "original_sha256": "a854aa17961079a24c74a0acb3ac5dc9f4ff3d2366665dbb00e82c69c0822f06",
+      "sha256": "d7ab5575950f44a5a01342e524ff0ca53419714db1abe6c0e441f2c9906cd31e"
+    },
+    "experiments/dynamic_context/dynamic_numeric.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "DYNAMIC_CONTEXT_VALUE_NOTEBOOKS_V1_0_1",
+      "original_relative_path": "dc1_numeric.py",
+      "original_sha256": "5b5d53febfe4c3a4d145c39d6731c51a705f6fc2f51d4090ec45666fd7b37333",
+      "sha256": "5b5d53febfe4c3a4d145c39d6731c51a705f6fc2f51d4090ec45666fd7b37333"
+    },
+    "experiments/dynamic_context/dynamic_probability.py": {
+      "byte_identical": false,
+      "name_replacements": [
+        {
+          "new": "dynamic_numeric",
+          "old": "dc1_numeric"
+        }
+      ],
+      "original_package": "DYNAMIC_CONTEXT_VALUE_NOTEBOOKS_V1_0_1",
+      "original_relative_path": "dc1_probability.py",
+      "original_sha256": "51257f8c6b8de7022498066b57870500d3061044d843f244befb8a1b00197796",
+      "sha256": "3e28a10acc4bff06b05a4510c3efcb0b5efeb7b8609a4096109369807237f9bc"
+    },
+    "experiments/dynamic_context/dynamic_worker.py": {
+      "byte_identical": false,
+      "name_replacements": [
+        {
+          "new": "dynamic_models",
+          "old": "dc1_models"
+        },
+        {
+          "new": "dynamic_io",
+          "old": "dc1_io"
+        }
+      ],
+      "original_package": "DYNAMIC_CONTEXT_VALUE_NOTEBOOKS_V1_0_1",
+      "original_relative_path": "dc1_worker.py",
+      "original_sha256": "e11731f90b6747c71cdb960955cad1bee4292902e99d2cbd57309f48f72781d8",
+      "sha256": "c9096d08a5a1b6322e4ee2ae36fbe039f44719902013c82c84a481a6c1ac2094"
+    },
+    "experiments/dynamic_context/inherited/runtime/data/__init__.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "DYNAMIC_CONTEXT_VALUE_NOTEBOOKS_V1_0_1",
+      "original_relative_path": "inherited/runtime/data/__init__.py",
+      "original_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    "experiments/dynamic_context/inherited/runtime/data/utils.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "DYNAMIC_CONTEXT_VALUE_NOTEBOOKS_V1_0_1",
+      "original_relative_path": "inherited/runtime/data/utils.py",
+      "original_sha256": "4e26ffd5e3b6024e9380479980b95280d3ede8086b8770556065786b7da14c62",
+      "sha256": "4e26ffd5e3b6024e9380479980b95280d3ede8086b8770556065786b7da14c62"
+    },
+    "experiments/dynamic_context/inherited/runtime/train/__init__.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "DYNAMIC_CONTEXT_VALUE_NOTEBOOKS_V1_0_1",
+      "original_relative_path": "inherited/runtime/train/__init__.py",
+      "original_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    "experiments/dynamic_context/inherited/runtime/train/audit_evaluation.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "DYNAMIC_CONTEXT_VALUE_NOTEBOOKS_V1_0_1",
+      "original_relative_path": "inherited/runtime/train/audit_evaluation.py",
+      "original_sha256": "6b7eef34823c8fb1be0b14fd94b6832dd74ff9d5c76d1ddb92702ba957e0d2be",
+      "sha256": "6b7eef34823c8fb1be0b14fd94b6832dd74ff9d5c76d1ddb92702ba957e0d2be"
+    },
+    "experiments/dynamic_context/inherited/runtime/train/models/MemoryModel.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "DYNAMIC_CONTEXT_VALUE_NOTEBOOKS_V1_0_1",
+      "original_relative_path": "inherited/runtime/train/models/MemoryModel.py",
+      "original_sha256": "9527b4c0b0b70fe9cc485f564b3ff265eccbb0152e19d544ed3ce9dcde9df18a",
+      "sha256": "9527b4c0b0b70fe9cc485f564b3ff265eccbb0152e19d544ed3ce9dcde9df18a"
+    },
+    "experiments/dynamic_context/inherited/runtime/train/models/__init__.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "DYNAMIC_CONTEXT_VALUE_NOTEBOOKS_V1_0_1",
+      "original_relative_path": "inherited/runtime/train/models/__init__.py",
+      "original_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    "experiments/dynamic_context/inherited/runtime/train/models/modules.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "DYNAMIC_CONTEXT_VALUE_NOTEBOOKS_V1_0_1",
+      "original_relative_path": "inherited/runtime/train/models/modules.py",
+      "original_sha256": "b2b2dafb55c004b544ab7dcde61c400fc5bea6531dd8ee3ae88ace10e6536855",
+      "sha256": "b2b2dafb55c004b544ab7dcde61c400fc5bea6531dd8ee3ae88ace10e6536855"
+    },
+    "experiments/dynamic_context/inherited/runtime/train/prospective_controls.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "DYNAMIC_CONTEXT_VALUE_NOTEBOOKS_V1_0_1",
+      "original_relative_path": "inherited/runtime/train/prospective_controls.py",
+      "original_sha256": "74a304682d0746c8968374cb71ce2452488506140761a8e3cf908c906c42025d",
+      "sha256": "74a304682d0746c8968374cb71ce2452488506140761a8e3cf908c906c42025d"
+    },
+    "experiments/dynamic_context/inherited/runtime/train/prospective_sampler.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "DYNAMIC_CONTEXT_VALUE_NOTEBOOKS_V1_0_1",
+      "original_relative_path": "inherited/runtime/train/prospective_sampler.py",
+      "original_sha256": "5262f6eeade28f3987bdd5573498b6be10d5fb97b518b9a1dc5e6023cc0a6612",
+      "sha256": "5262f6eeade28f3987bdd5573498b6be10d5fb97b518b9a1dc5e6023cc0a6612"
+    },
+    "experiments/dynamic_context/inherited/runtime/train/prospective_snapshot.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "DYNAMIC_CONTEXT_VALUE_NOTEBOOKS_V1_0_1",
+      "original_relative_path": "inherited/runtime/train/prospective_snapshot.py",
+      "original_sha256": "2c574bae8d949402437e551d8d7c735b659b203d21f8e9b9f4ac13d31d33cf32",
+      "sha256": "2c574bae8d949402437e551d8d7c735b659b203d21f8e9b9f4ac13d31d33cf32"
+    },
+    "experiments/dynamic_context/inherited/runtime/train/samplers.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "DYNAMIC_CONTEXT_VALUE_NOTEBOOKS_V1_0_1",
+      "original_relative_path": "inherited/runtime/train/samplers.py",
+      "original_sha256": "39183baa9e72e889b45fb2c5a3d296f53a257e039b55eaa1f05a3f04ef7cbd78",
+      "sha256": "39183baa9e72e889b45fb2c5a3d296f53a257e039b55eaa1f05a3f04ef7cbd78"
+    },
+    "experiments/dynamic_context/inherited/runtime/train/temporal_controls.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "DYNAMIC_CONTEXT_VALUE_NOTEBOOKS_V1_0_1",
+      "original_relative_path": "inherited/runtime/train/temporal_controls.py",
+      "original_sha256": "b0f5dc8e549a0a8d3a649060202aceb56613d849696afb0d9113e7d4668aa7c9",
+      "sha256": "b0f5dc8e549a0a8d3a649060202aceb56613d849696afb0d9113e7d4668aa7c9"
+    },
+    "experiments/dynamic_context/inherited/tgn_host.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "DYNAMIC_CONTEXT_VALUE_NOTEBOOKS_V1_0_1",
+      "original_relative_path": "inherited/gj1_model.py",
+      "original_sha256": "842bd08f3bc8b60ab735eb7999673e6bf4afd76278765826c5d93f43637cf820",
+      "sha256": "842bd08f3bc8b60ab735eb7999673e6bf4afd76278765826c5d93f43637cf820"
+    },
     "experiments/weight_reassignment/SPEC.json": {
       "byte_identical": true,
       "name_replacements": [],
@@ -478,10 +980,439 @@
       "original_relative_path": "sw1_worker.py",
       "original_sha256": "4557250986c4945b67a30e595d3e65de411dccb23f09f7fd7e326c40325a2b60",
       "sha256": "2a91ebc5bfd80dbd9dc100c5df7437c7ae67bf0f291eb98a84cf38ed3aa15ded"
+    },
+    "experiments/wikipedia/graphmixer_reference.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "graphmixer_reference.py",
+      "original_sha256": "cc8ab8ca248fa58a4aa8c95949139f34086e6edf765105b5eed3022d5618c0e5",
+      "sha256": "cc8ab8ca248fa58a4aa8c95949139f34086e6edf765105b5eed3022d5618c0e5"
+    },
+    "experiments/wikipedia/upstream/SOURCE_PINS.json": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "upstream/SOURCE_PINS.json",
+      "original_sha256": "1a5bd3cc5ca48dd20896a7398ee9987bea9da3a23a60a9728182716b1f377084",
+      "sha256": "1a5bd3cc5ca48dd20896a7398ee9987bea9da3a23a60a9728182716b1f377084"
+    },
+    "experiments/wikipedia/upstream/TGM_LICENSE.txt": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "upstream/TGM_LICENSE.txt",
+      "original_sha256": "fb6fc37ad2427975231b9e082aafe2ba159808665007d5ca58c61956f0e3c49c",
+      "sha256": "fb6fc37ad2427975231b9e082aafe2ba159808665007d5ca58c61956f0e3c49c"
+    },
+    "experiments/wikipedia/upstream/graphmixer.py.txt": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "upstream/graphmixer.py.txt",
+      "original_sha256": "bbef5fcecd2d61b322af7b055dcdf06cccec1897dcc3fd326e8f22ce0f6b2328",
+      "sha256": "bbef5fcecd2d61b322af7b055dcdf06cccec1897dcc3fd326e8f22ce0f6b2328"
+    },
+    "experiments/wikipedia/upstream/mlp_mixer.py.txt": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "upstream/mlp_mixer.py.txt",
+      "original_sha256": "86fb1d3cab9d096099d36ed617d383693c5b8b765bd451bc5c4e85f01a93ad07",
+      "sha256": "86fb1d3cab9d096099d36ed617d383693c5b8b765bd451bc5c4e85f01a93ad07"
+    },
+    "experiments/wikipedia/upstream/time_encoding.py.txt": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "upstream/time_encoding.py.txt",
+      "original_sha256": "cc1982b279e18fcb9597010d909b9373f2f5befb40119d1877c01b965bb4f2d4",
+      "sha256": "cc1982b279e18fcb9597010d909b9373f2f5befb40119d1877c01b965bb4f2d4"
+    },
+    "experiments/wikipedia/vendor_tgb/LICENSE": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgb/LICENSE",
+      "original_sha256": "3b32abf8f5548594f478fc76667387813426214d8a128f84b9a670abb4cfac3c",
+      "sha256": "3b32abf8f5548594f478fc76667387813426214d8a128f84b9a670abb4cfac3c"
+    },
+    "experiments/wikipedia/vendor_tgb/modules/decoder.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgb/modules/decoder.py",
+      "original_sha256": "efbf21afa5125303101a0ca03aa0df51d70fbae30e7c7c574b04e57614e56eb5",
+      "sha256": "efbf21afa5125303101a0ca03aa0df51d70fbae30e7c7c574b04e57614e56eb5"
+    },
+    "experiments/wikipedia/vendor_tgb/modules/emb_module.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgb/modules/emb_module.py",
+      "original_sha256": "c06c570816d7792d4b9027912fe64aa75139610b9f1c2048f6024eb953f3ff86",
+      "sha256": "c06c570816d7792d4b9027912fe64aa75139610b9f1c2048f6024eb953f3ff86"
+    },
+    "experiments/wikipedia/vendor_tgb/modules/memory_module.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgb/modules/memory_module.py",
+      "original_sha256": "e84773828444474def7ea369268b2fcd4880674210dc048164f34534ef9ae04e",
+      "sha256": "e84773828444474def7ea369268b2fcd4880674210dc048164f34534ef9ae04e"
+    },
+    "experiments/wikipedia/vendor_tgb/modules/msg_agg.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgb/modules/msg_agg.py",
+      "original_sha256": "70813206e045d823d6b5ad65bf55012438b844f0b0acc699de3cf55dcb10f74c",
+      "sha256": "70813206e045d823d6b5ad65bf55012438b844f0b0acc699de3cf55dcb10f74c"
+    },
+    "experiments/wikipedia/vendor_tgb/modules/msg_func.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgb/modules/msg_func.py",
+      "original_sha256": "12ea4a8359153447a2d930e39d4c640c165032fb68501f94ccffcf3ca6b42eea",
+      "sha256": "12ea4a8359153447a2d930e39d4c640c165032fb68501f94ccffcf3ca6b42eea"
+    },
+    "experiments/wikipedia/vendor_tgb/modules/neighbor_loader.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgb/modules/neighbor_loader.py",
+      "original_sha256": "54e2ababefd7e7789a31db7aeba588f7980cbcdd55366cca533aad798885fce7",
+      "sha256": "54e2ababefd7e7789a31db7aeba588f7980cbcdd55366cca533aad798885fce7"
+    },
+    "experiments/wikipedia/vendor_tgb/modules/time_enc.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgb/modules/time_enc.py",
+      "original_sha256": "335e49608b251ee64a3fbcaf41f76add072234bbbfd4f4382d38df0cb1affdad",
+      "sha256": "335e49608b251ee64a3fbcaf41f76add072234bbbfd4f4382d38df0cb1affdad"
+    },
+    "experiments/wikipedia/vendor_tgb/tgb/linkproppred/dataset.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgb/tgb/linkproppred/dataset.py",
+      "original_sha256": "44d4e3ee54fe79e2b5dc46888417723b0a969e146a72164621af34a0aaec959e",
+      "sha256": "44d4e3ee54fe79e2b5dc46888417723b0a969e146a72164621af34a0aaec959e"
+    },
+    "experiments/wikipedia/vendor_tgb/tgb/linkproppred/dataset_pyg.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgb/tgb/linkproppred/dataset_pyg.py",
+      "original_sha256": "b99aafcd765529af31838b6efef89c3bb7fd207ecf06ea308a77a3af58f9038e",
+      "sha256": "b99aafcd765529af31838b6efef89c3bb7fd207ecf06ea308a77a3af58f9038e"
+    },
+    "experiments/wikipedia/vendor_tgb/tgb/linkproppred/evaluate.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgb/tgb/linkproppred/evaluate.py",
+      "original_sha256": "284d440a3ef210ddb52cb2a9b741fabd374d119a927d94313f5a4e434809902c",
+      "sha256": "284d440a3ef210ddb52cb2a9b741fabd374d119a927d94313f5a4e434809902c"
+    },
+    "experiments/wikipedia/vendor_tgb/tgb/linkproppred/negative_generator.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgb/tgb/linkproppred/negative_generator.py",
+      "original_sha256": "d7ff6e9670fd0d6c25d19830bf839cca4bafad2ae91323a115e5b8fe99e63f08",
+      "sha256": "d7ff6e9670fd0d6c25d19830bf839cca4bafad2ae91323a115e5b8fe99e63f08"
+    },
+    "experiments/wikipedia/vendor_tgb/tgb/linkproppred/negative_sampler.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgb/tgb/linkproppred/negative_sampler.py",
+      "original_sha256": "941a1c138a833cbab0911f30f98928556f658e9e4522b67b8671f88d683b3e7b",
+      "sha256": "941a1c138a833cbab0911f30f98928556f658e9e4522b67b8671f88d683b3e7b"
+    },
+    "experiments/wikipedia/vendor_tgb/tgb/linkproppred/thg_negative_generator.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgb/tgb/linkproppred/thg_negative_generator.py",
+      "original_sha256": "9f1f3a1c17b818e03a8fda79663b286c38bacd02085c8041ab7a3b48c80a647b",
+      "sha256": "9f1f3a1c17b818e03a8fda79663b286c38bacd02085c8041ab7a3b48c80a647b"
+    },
+    "experiments/wikipedia/vendor_tgb/tgb/linkproppred/thg_negative_sampler.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgb/tgb/linkproppred/thg_negative_sampler.py",
+      "original_sha256": "674a39601a38c49e8c69a0f500ab9e4eebbec3c4d077a46957fecd00941a681d",
+      "sha256": "674a39601a38c49e8c69a0f500ab9e4eebbec3c4d077a46957fecd00941a681d"
+    },
+    "experiments/wikipedia/vendor_tgb/tgb/linkproppred/tkg_negative_generator.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgb/tgb/linkproppred/tkg_negative_generator.py",
+      "original_sha256": "915f4e72b7f611de8f4e7ca721f6573a72f18e7a89548f68272d319137c21f96",
+      "sha256": "915f4e72b7f611de8f4e7ca721f6573a72f18e7a89548f68272d319137c21f96"
+    },
+    "experiments/wikipedia/vendor_tgb/tgb/linkproppred/tkg_negative_sampler.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgb/tgb/linkproppred/tkg_negative_sampler.py",
+      "original_sha256": "459f062d0a180f8aa3631978e26e0a35ee062c35ec7734dc8fa15464c1660250",
+      "sha256": "459f062d0a180f8aa3631978e26e0a35ee062c35ec7734dc8fa15464c1660250"
+    },
+    "experiments/wikipedia/vendor_tgb/tgb/utils/dataset_stats.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgb/tgb/utils/dataset_stats.py",
+      "original_sha256": "615a846aa5494b9552d963feace1eec32b1715db7960a6267ae283558e6450df",
+      "sha256": "615a846aa5494b9552d963feace1eec32b1715db7960a6267ae283558e6450df"
+    },
+    "experiments/wikipedia/vendor_tgb/tgb/utils/info.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgb/tgb/utils/info.py",
+      "original_sha256": "1a5af861a632ac7605dbda095653a08e414d4024b85f055aae306de6477be353",
+      "sha256": "1a5af861a632ac7605dbda095653a08e414d4024b85f055aae306de6477be353"
+    },
+    "experiments/wikipedia/vendor_tgb/tgb/utils/pre_process.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgb/tgb/utils/pre_process.py",
+      "original_sha256": "ce1ff3d08c86f82fcb316e753d268fe8eff9b3363b1e97607babd8003f2939f5",
+      "sha256": "ce1ff3d08c86f82fcb316e753d268fe8eff9b3363b1e97607babd8003f2939f5"
+    },
+    "experiments/wikipedia/vendor_tgb/tgb/utils/stats.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgb/tgb/utils/stats.py",
+      "original_sha256": "cd880d5ff0f2bc9c4f2b3b9192266cd8d1bd7c72fcb5e346931bf34586853659",
+      "sha256": "cd880d5ff0f2bc9c4f2b3b9192266cd8d1bd7c72fcb5e346931bf34586853659"
+    },
+    "experiments/wikipedia/vendor_tgb/tgb/utils/utils.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgb/tgb/utils/utils.py",
+      "original_sha256": "080b44accd23f6bc80b7d61480ee36d8142c68c0b8a6dff7b960745549b7ccd7",
+      "sha256": "080b44accd23f6bc80b7d61480ee36d8142c68c0b8a6dff7b960745549b7ccd7"
+    },
+    "experiments/wikipedia/vendor_tgm/tgm/__init__.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgm/tgm/__init__.py",
+      "original_sha256": "2f09ee7f7d449cb065aa675e4072fbec1b68f28c7c067bf48cdf9e563fab9a34",
+      "sha256": "2f09ee7f7d449cb065aa675e4072fbec1b68f28c7c067bf48cdf9e563fab9a34"
+    },
+    "experiments/wikipedia/vendor_tgm/tgm/exceptions.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgm/tgm/exceptions.py",
+      "original_sha256": "18a8d2efcb844b029866c775d4f4a0ab20f8a6dd05ed4a1114d95dd61a9cbd61",
+      "sha256": "18a8d2efcb844b029866c775d4f4a0ab20f8a6dd05ed4a1114d95dd61a9cbd61"
+    },
+    "experiments/wikipedia/vendor_tgm/tgm/nn/__init__.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgm/tgm/nn/__init__.py",
+      "original_sha256": "8d10dfaf2e962d81e87542210c14abfa4fb386113b46765ad5b9048767850f5e",
+      "sha256": "8d10dfaf2e962d81e87542210c14abfa4fb386113b46765ad5b9048767850f5e"
+    },
+    "experiments/wikipedia/vendor_tgm/tgm/nn/decoder/__init__.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgm/tgm/nn/decoder/__init__.py",
+      "original_sha256": "b1fc8ceced90d055a7ae755634b2f32a292d8ca40b577b78ec4eaa7cbe37dcda",
+      "sha256": "b1fc8ceced90d055a7ae755634b2f32a292d8ca40b577b78ec4eaa7cbe37dcda"
+    },
+    "experiments/wikipedia/vendor_tgm/tgm/nn/decoder/linkproppred.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgm/tgm/nn/decoder/linkproppred.py",
+      "original_sha256": "8aebf6e2c9d76b5244bf3e7bbbe395004441eb082b898810482855d947e758d9",
+      "sha256": "8aebf6e2c9d76b5244bf3e7bbbe395004441eb082b898810482855d947e758d9"
+    },
+    "experiments/wikipedia/vendor_tgm/tgm/nn/modules/__init__.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgm/tgm/nn/modules/__init__.py",
+      "original_sha256": "82b7480e11f4cc0f0218d539999b72f849dd6cfc28316a21bc389971a444d5d9",
+      "sha256": "82b7480e11f4cc0f0218d539999b72f849dd6cfc28316a21bc389971a444d5d9"
+    },
+    "experiments/wikipedia/vendor_tgm/tgm/nn/modules/aggregation.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgm/tgm/nn/modules/aggregation.py",
+      "original_sha256": "640211d864b802ed797e5c31a78ac9f4817a1ffb7516c210fe4630e0258fe889",
+      "sha256": "640211d864b802ed797e5c31a78ac9f4817a1ffb7516c210fe4630e0258fe889"
+    },
+    "experiments/wikipedia/vendor_tgm/tgm/nn/modules/mlp_mixer.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgm/tgm/nn/modules/mlp_mixer.py",
+      "original_sha256": "86fb1d3cab9d096099d36ed617d383693c5b8b765bd451bc5c4e85f01a93ad07",
+      "sha256": "86fb1d3cab9d096099d36ed617d383693c5b8b765bd451bc5c4e85f01a93ad07"
+    },
+    "experiments/wikipedia/vendor_tgm/tgm/nn/modules/time_encoding.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "vendor_tgm/tgm/nn/modules/time_encoding.py",
+      "original_sha256": "cc1982b279e18fcb9597010d909b9373f2f5befb40119d1877c01b965bb4f2d4",
+      "sha256": "cc1982b279e18fcb9597010d909b9373f2f5befb40119d1877c01b965bb4f2d4"
+    },
+    "experiments/wikipedia/wiki_analysis.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "wiki_analysis.py",
+      "original_sha256": "7ed2c619d318a67a8bb4e4deaafb9b520b6f9d82793cb201a1ff7b029b9e239c",
+      "sha256": "7ed2c619d318a67a8bb4e4deaafb9b520b6f9d82793cb201a1ff7b029b9e239c"
+    },
+    "experiments/wikipedia/wiki_baselines.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "wiki_baselines.py",
+      "original_sha256": "105bdfa500c0a181c9cb5f8e716ff186d037c9e4f1cf86e53a16f59ab8d1a478",
+      "sha256": "105bdfa500c0a181c9cb5f8e716ff186d037c9e4f1cf86e53a16f59ab8d1a478"
+    },
+    "experiments/wikipedia/wiki_clock.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "wiki_clock.py",
+      "original_sha256": "43bc4c8be926126f2390d7a344d251cd2d57c9131932467f8df38facd6e98878",
+      "sha256": "43bc4c8be926126f2390d7a344d251cd2d57c9131932467f8df38facd6e98878"
+    },
+    "experiments/wikipedia/wiki_cost.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "wiki_cost.py",
+      "original_sha256": "2925334aebedf64f5d5df81238679f26bac2876f5f4a5d1e92edfa8e3a382eb8",
+      "sha256": "2925334aebedf64f5d5df81238679f26bac2876f5f4a5d1e92edfa8e3a382eb8"
+    },
+    "experiments/wikipedia/wiki_data.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "wiki_data.py",
+      "original_sha256": "b3c6311b6052329d3b34c1ed59bbdf0b672c8285d291448dced4d9cea593caa2",
+      "sha256": "b3c6311b6052329d3b34c1ed59bbdf0b672c8285d291448dced4d9cea593caa2"
+    },
+    "experiments/wikipedia/wiki_io.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "wiki_io.py",
+      "original_sha256": "88df40efb74362f622ec8ff3b3f289cdf9e9cdbcaec699fa11c52bf0271e06ce",
+      "sha256": "88df40efb74362f622ec8ff3b3f289cdf9e9cdbcaec699fa11c52bf0271e06ce"
+    },
+    "experiments/wikipedia/wiki_models.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "wiki_models.py",
+      "original_sha256": "c9f92fb3f024f1d54119e4addfd608d0fb19cb4d3296349e06df73c6a5060fdb",
+      "sha256": "c9f92fb3f024f1d54119e4addfd608d0fb19cb4d3296349e06df73c6a5060fdb"
+    },
+    "experiments/wikipedia/wiki_models_v100.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "wiki_models_v100.py",
+      "original_sha256": "93651fcad3e191ca70b0d60059aa0bcb1e49ad63fc5c6085b1429a7c4fada02e",
+      "sha256": "93651fcad3e191ca70b0d60059aa0bcb1e49ad63fc5c6085b1429a7c4fada02e"
+    },
+    "experiments/wikipedia/wiki_optimization_parity.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "wiki_optimization_parity.py",
+      "original_sha256": "1f381b0d87e84aefbaafd691e040ec51fce193c1fac8c88cb6ab22165142ec72",
+      "sha256": "1f381b0d87e84aefbaafd691e040ec51fce193c1fac8c88cb6ab22165142ec72"
+    },
+    "experiments/wikipedia/wiki_preflight.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "wiki_preflight.py",
+      "original_sha256": "e8259a57455dc1b821c1212260d89d4fd6e93466ec9e2c4bff02c1be61af24eb",
+      "sha256": "e8259a57455dc1b821c1212260d89d4fd6e93466ec9e2c4bff02c1be61af24eb"
+    },
+    "experiments/wikipedia/wiki_resume_fixture.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "wiki_resume_fixture.py",
+      "original_sha256": "9703e16c9f69b9e9bf65b5ea0ed1fbd5570e606409b7ddb3c2a93f900fa58804",
+      "sha256": "9703e16c9f69b9e9bf65b5ea0ed1fbd5570e606409b7ddb3c2a93f900fa58804"
+    },
+    "experiments/wikipedia/wiki_retention.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "wiki_retention.py",
+      "original_sha256": "cf30f1ad08ef3e997030654b5ba2041f3ffd9e98fe88f0bf0e04eccb502a0b99",
+      "sha256": "cf30f1ad08ef3e997030654b5ba2041f3ffd9e98fe88f0bf0e04eccb502a0b99"
+    },
+    "experiments/wikipedia/wiki_sampling.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "wiki_sampling.py",
+      "original_sha256": "0e98292ad2d686c1094446d0861a4ece678025880784727ef29d2b10cdefc812",
+      "sha256": "0e98292ad2d686c1094446d0861a4ece678025880784727ef29d2b10cdefc812"
+    },
+    "experiments/wikipedia/wiki_session.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "wiki_session.py",
+      "original_sha256": "d5da2a7fa1a05f20260fc34eb6e49e8bc4390f8cf7aaf72bd34b65c2eea93f9f",
+      "sha256": "d5da2a7fa1a05f20260fc34eb6e49e8bc4390f8cf7aaf72bd34b65c2eea93f9f"
+    },
+    "experiments/wikipedia/wiki_worker.py": {
+      "byte_identical": true,
+      "name_replacements": [],
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "wiki_worker.py",
+      "original_sha256": "e0236c1448750d6ad155fe8dfee38e76a1b0fbf982b0e4577a8fa7e24d2f97d5",
+      "sha256": "e0236c1448750d6ad155fe8dfee38e76a1b0fbf982b0e4577a8fa7e24d2f97d5"
+    },
+    "experiments/wikipedia/SPEC.json": {
+      "original_package": "BOUNDED_WIKIPEDIA_ARCHITECTURE_NOTEBOOKS",
+      "original_relative_path": "SPEC.json",
+      "original_sha256": "5e412a9417c2af71423053031a132c8950ff0b8f233a3649d7e9db4bc27c1a31",
+      "sha256": "5e412a9417c2af71423053031a132c8950ff0b8f233a3649d7e9db4bc27c1a31",
+      "byte_identical": true,
+      "name_replacements": []
     }
   },
-  "modification_policy": "Descriptive file/module names only. Reverse each recorded replacement and verify the original SHA-256. Seed namespaces, specifications, model attribute/checkpoint keys and fitted inputs are unchanged.",
-  "new_interface": "scripts/run_experiments.py creates a new reproduction identity, not an original receipt",
+  "modification_policy": "Scientific Python modules are byte-identical or use reversible module/import renames. Scientific settings are retained; configuration_adaptations records changes to unused Drive paths, review UI and fresh-versus-recovery orchestration. Public launchers create new run identities.",
+  "new_interface": [
+    "scripts/run_experiments.py",
+    "scripts/run_architecture_comparison.py",
+    "scripts/run_dynamic_context.py",
+    "scripts/run_wikipedia.py"
+  ],
   "schema_version": 2,
   "scientific_algorithms_modified": false,
   "scientific_modules_modified": true

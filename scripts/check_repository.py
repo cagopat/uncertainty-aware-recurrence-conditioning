@@ -171,9 +171,22 @@ def check_source_provenance(root):
     studies = ("clock_weights", "weight_reassignment")
     if schema == 1 and not (root / "experiments/clock_weights").is_dir():
         studies = ("cw1", "sw1")
+    studies = tuple(studies) + tuple(study for study in
+        ("architecture_comparison", "dynamic_context", "wikipedia")
+        if (root / "experiments" / study).is_dir())
     for study in studies:
         if digest(root / "configs" / f"{study}.json") != digest(root / "experiments" / study / "SPEC.json"):
             raise ValueError(f"Public configuration differs from original specification: {study}")
+    adaptations = provenance.get("configuration_adaptations", {})
+    for record in adaptations.get("architecture_comparison", {}).get("files", []):
+        target = PurePosixPath(record["target"])
+        if target.is_absolute() or ".." in target.parts or "\\" in record["target"]:
+            raise ValueError("Unsafe configuration provenance path")
+        if digest(root / target) != record["sha256"]:
+            raise ValueError(f"Documented configuration adaptation changed: {target}")
+    if "dynamic_context" in adaptations:
+        if digest(root / "configs/dynamic_context.json") != adaptations["dynamic_context"]["sha256"]:
+            raise ValueError("Documented dynamic-context configuration changed")
     return len(records)
 
 

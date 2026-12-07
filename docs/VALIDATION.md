@@ -2,6 +2,8 @@
 
 Initial public packaging date: 2026-11-14.
 
+The 2026-12-06 update adds portable entry points for the matched synthetic architecture comparison, dynamic context and bounded Wikipedia studies. It does not include new experimental runs. Original scientific files are preserved byte-for-byte or with reversible module-name changes; local orchestration is separately maintained under `scripts/`.
+
 ## Checked during packaging
 
 - The 43 copied scientific source/configuration files were authenticated against the original package bytes during initial packaging. The descriptive-name update changes module names and import references, not scientific algorithms; provenance retains the original hashes and verifies those name-only transformations.

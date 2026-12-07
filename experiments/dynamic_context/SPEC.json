@@ -1,0 +1,377 @@
+{
+  "study": "DC1",
+  "version": "1.0.1",
+  "title": "TGN predictive value with dynamic activity context",
+  "namespace": "DC1/1.0.1",
+  "blocks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "neural_arms": [
+    "tgn_raw",
+    "tgn_hard",
+    "tgn_soft",
+    "mlp",
+    "gru"
+  ],
+  "fit_methods": [
+    "fitted_clock",
+    "fitted_hmm",
+    "logistic"
+  ],
+  "conditions": [
+    "shared",
+    "independent"
+  ],
+  "train_pairs": 2048,
+  "validation_pairs": 512,
+  "test_pairs": 4096,
+  "audit_pairs": 4096,
+  "monitored_times": [
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95
+  ],
+  "cutoff": 95,
+  "training_horizons": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "evaluation_horizons": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "primary_horizons": [
+    5,
+    6,
+    7,
+    8
+  ],
+  "generator": {
+    "p2": 0.5,
+    "kappa": 0.9,
+    "a": [
+      0.2,
+      0.8
+    ],
+    "b": [
+      0.2,
+      0.8
+    ],
+    "phase_given_period": "uniform",
+    "initial_activity_probability": 0.5,
+    "monitoring": "complete",
+    "additional_recording_omissions": false,
+    "false_positive_events": false,
+    "target": "recorded candidate event presence; simulation records every generated event",
+    "candidate_event": "clock_due * Bernoulli(a[Z_t])",
+    "neighbor_event": "Bernoulli(b[Z_t])",
+    "independent_condition": "neighbor uses independent Markov chain with same marginal law; own and future labels unchanged; deployment shift only",
+    "static_topology": "a->b target, b->c observed neighbor; no variable graph structure"
+  },
+  "seeds": {
+    "audit": 68100001,
+    "train_base": 68110000,
+    "validation_base": 68120000,
+    "test_base": 68130000,
+    "model_base": 2026111500,
+    "batch_base": 2026111400,
+    "bootstrap": 68140000
+  },
+  "epochs": 16,
+  "batch_size": 64,
+  "updates_per_epoch": 32,
+  "updates_per_fit": 512,
+  "learning_rate": 0.001,
+  "optimizer_betas": [
+    0.9,
+    0.999
+  ],
+  "optimizer_epsilon": 1e-8,
+  "weight_decay": 0,
+  "gradient_clip_norm": 1,
+  "neural_selection": "final_epoch_16; validation is report-only, never selection",
+  "expected_neural_fits": 40,
+  "total_neural_updates": 20480,
+  "total_neural_target_presentations": 10485760,
+  "tgn": {
+    "memory_dim": 32,
+    "time_dim": 16,
+    "edge_dim": 4,
+    "neighbors": 32,
+    "layers": 1,
+    "heads": 2,
+    "trainable_parameters": 50434,
+    "raw_query_normalization": "L2 norm2 on valid slots, fail zero norm",
+    "phase_bank": "tile4 of normalized period2/period4 cosine/sine channels",
+    "fusion": "Linear32to16 initialized .5I/.5I zero bias",
+    "metadata": [
+      "h/8",
+      "fitted_HMM_m2",
+      "fitted_HMM_m4",
+      "own_count/16",
+      "neighbor_count/16",
+      "last_own_age/16_or_1"
+    ],
+    "period_mass_access": "all neural and logistic models receive same fitted_HMM_marginals",
+    "future_context_access": false,
+    "raw_horizon_access": true,
+    "h_plus_four_symmetry_required": false,
+    "learned_extrapolation_claim": false,
+    "functional_snapshot_history": true
+  },
+  "hmm": {
+    "starts": [
+      {
+        "p2": 0.3,
+        "kappa": 0.65,
+        "a": [
+          0.1,
+          0.6
+        ],
+        "b": [
+          0.3,
+          0.7
+        ]
+      },
+      {
+        "p2": 0.5,
+        "kappa": 0.8,
+        "a": [
+          0.3,
+          0.9
+        ],
+        "b": [
+          0.1,
+          0.6
+        ]
+      },
+      {
+        "p2": 0.7,
+        "kappa": 0.95,
+        "a": [
+          0.15,
+          0.85
+        ],
+        "b": [
+          0.2,
+          0.9
+        ]
+      },
+      {
+        "p2": 0.5,
+        "kappa": 0.9,
+        "a": [
+          0.4,
+          0.6
+        ],
+        "b": [
+          0.4,
+          0.6
+        ]
+      }
+    ],
+    "max_iterations": 200,
+    "mean_nll_tolerance": 1e-9,
+    "parameter_tolerance": 1e-7,
+    "monotonic_tolerance": 1e-9,
+    "emission_bounds": [
+      0.02,
+      0.98
+    ],
+    "p2_bounds": [
+      0.05,
+      0.95
+    ],
+    "kappa_bounds": [
+      0.5,
+      0.98
+    ],
+    "selection": "minimum train joint NLL among all finite final endpoints, tie lower start",
+    "training_information": "own16+neighbor16+candidate future8 supervised labels; no future neighbor",
+    "max_iteration_policy": "retain/report finite fixed-budget endpoints, not scientific failure; no silent new starts"
+  },
+  "clock": {
+    "starts": [
+      [
+        0.3,
+        0.3
+      ],
+      [
+        0.5,
+        0.5
+      ],
+      [
+        0.7,
+        0.7
+      ],
+      [
+        0.5,
+        0.85
+      ]
+    ],
+    "max_iterations": 200,
+    "selection": "minimum training joint NLL; all24 candidate training events; no context",
+    "model": "six-clock mixture with independent constant event probability on due opportunities; misspecified for correlated activity"
+  },
+  "logistic": {
+    "regularization": 0.001,
+    "max_iterations": 1000,
+    "standardization": "training examples only",
+    "intercept_penalized": false,
+    "features": "32 raw history bits, count/recency/activity/coactivity summaries, HMM period masses, h, period2/4 phase and fixed interactions",
+    "solver": "L-BFGS-B analytic gradient",
+    "selection": "single prescribed endpoint; report termination and gradient"
+  },
+  "baselines": [
+    "fitted_clock",
+    "fitted_hmm",
+    "logistic",
+    "frequency16",
+    "known_own",
+    "known_context"
+  ],
+  "primary_contrasts": [
+    [
+      "tgn_soft",
+      "fitted_hmm"
+    ],
+    [
+      "tgn_soft",
+      "gru"
+    ]
+  ],
+  "mandatory_contrasts": [
+    [
+      "tgn_soft",
+      "fitted_clock"
+    ],
+    [
+      "tgn_soft",
+      "logistic"
+    ],
+    [
+      "tgn_soft",
+      "mlp"
+    ],
+    [
+      "tgn_soft",
+      "tgn_raw"
+    ],
+    [
+      "tgn_soft",
+      "tgn_hard"
+    ],
+    [
+      "tgn_soft",
+      "frequency16"
+    ],
+    [
+      "fitted_hmm",
+      "known_context"
+    ],
+    [
+      "gru",
+      "fitted_hmm"
+    ]
+  ],
+  "primary_condition": "shared",
+  "secondary_condition_policy": "same shared-trained fits evaluated under independent neighbor deployment shift; not matched null training",
+  "metrics": [
+    "Brier",
+    "log_loss",
+    "within_horizon_AUC",
+    "average_precision",
+    "calibration",
+    "squared_difference_to_known_context"
+  ],
+  "log_loss_clip": 1e-7,
+  "bootstrap_replicates": 10000,
+  "bootstrap_unit": "whole paired block",
+  "confidence_interval": "pointwise95percentile conditional on generator and fixed procedures; no multiplicity adjusted confirmation",
+  "scientific_pass_fail_rule": null,
+  "equivalence_margin": null,
+  "audit": {
+    "separate_seed": true,
+    "fitting": false,
+    "training": false,
+    "headroom": "E[(q_known_context-q_known_own)^2] on separate preview histories",
+    "review": "original study used a pre-execution design preview; public fresh rerun keeps the fixed design and does not repeat that exploratory preview",
+    "no_test_or_training_cohort_reuse": true
+  },
+  "execution": {
+    "source_input_required": false,
+    "parent_recovery_required": false,
+    "workflow": "public fresh rerun; no original Drive folders or failed-attempt archives needed",
+    "explicit_execution_flag_required": true,
+    "whole_unit_retry": true,
+    "retry_requires_old_runtime_stopped": true,
+    "partial_epoch_resume": false,
+    "all_fits_complete_before_test_generation": true,
+    "retain_all_epoch_checkpoints": true,
+    "no_automatic_downloads_or_installs": true
+  },
+  "environment": {
+    "python_major_minor": "3.13",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "pandas": "2.2.3",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "allowed_devices": [
+      "NVIDIA L4",
+      "NVIDIA A100-SXM4-40GB",
+      "Tesla T4"
+    ],
+    "threads": 2,
+    "audit_and_neural_environments_recorded_separately": true
+  },
+  "run_default": "runs/dynamic-context",
+  "numerical_amendment": {
+    "id": "DC1_PERIOD_POSTERIOR_ROUNDOFF_V1_0_1",
+    "parent_manifest_sha256": "7a1b6345e3580f3c6c3395c8a947edd8850a178e0870bf5240c9e5775a576f2c",
+    "period_inputs_sha256": "7282dccc41dd74cada25e3c42130778b5af8293cca13472ac4b5d079808ebed8",
+    "tolerance_float64_eps": 8,
+    "maximum_repair_change_float64_eps": 16,
+    "canonicalization": "divide by row sum; preserve smaller coordinate; larger equals one minus smaller",
+    "negative_values_allowed": false,
+    "preserve_zero_and_positive_support": true,
+    "new_output_namespace": true,
+    "reuse_completed_assets": false,
+    "reuse_B00_HMM_and_clock_fits": false,
+    "new_GPU_preflight_required": true,
+    "scientific_design_unchanged": true
+  },
+  "scientific_execution_during_authoring": false
+}

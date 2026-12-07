@@ -1,0 +1,10 @@
+# Additional imports used by the retained Wikipedia adapter.
+-r requirements-recorded.txt
+torch-geometric==2.7.0
+scikit-learn==1.6.1
+clint==0.5.1
+args==0.1.0
+requests
+tqdm
+# requests/tqdm are utilities, not pinned numerical components.
+# The launcher records their installed versions before execution.

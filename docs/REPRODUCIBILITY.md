@@ -1,5 +1,7 @@
 # Execution and reproducibility
 
+This page describes the original clock-weight and weight-reassignment launchers. The [architecture comparison](ARCHITECTURE_COMPARISON.md), [dynamic-context study](DYNAMIC_CONTEXT.md) and [Wikipedia comparison](WIKIPEDIA.md) have separate run guides. Their scientific functions are retained from the completed studies; the portable setup and file layout are new.
+
 ## Two kinds of reproduction
 
 1. **Rerun the scientific procedure:** regenerate synthetic observations, fit the clock model, train TGN and evaluate. The clock-weight comparison does this. Using `--calibration-run` also makes the weight-reassignment study depend on newly fitted clocks.

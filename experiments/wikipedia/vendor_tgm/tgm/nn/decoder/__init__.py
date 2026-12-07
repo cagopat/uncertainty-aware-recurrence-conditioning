@@ -1,0 +1,1 @@
+from .linkproppred import LinkPredictor
